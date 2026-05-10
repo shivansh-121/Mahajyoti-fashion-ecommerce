@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCA2MCA2MCc+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSdnb2xkR3JhZCcgeDE9JzAlJyB5MT0nMCUnIHgyPScxMDAlJyB5Mj0nMTAwJSc+PHN0b3Agb2Zmc2V0PScwJScgc3RvcC1jb2xvcj0nI0YzRDU3RicvPjxzdG9wIG9mZnNldD0nMjUlJyBzdG9wLWNvbG9yPScjQzY5MzIwJy8+PHN0b3Agb2Zmc2V0PSc1MCUnIHN0b3AtY29sb3I9JyNGRkY3REInLz48c3RvcCBvZmZzZXQ9Jzc1JScgc3RvcC1jb2xvcj0nI0E0N0IxNicvPjxzdG9wIG9mZnNldD0nMTAwJScgc3RvcC1jb2xvcj0nIzZGNEUwMicvPjwvbGluZWFyR3JhZGllbnQ+PGxpbmVhckdyYWRpZW50IGlkPSdnb2xkVGV4dCcgeDE9JzAlJyB5MT0nMTAwJScgeDI9JzEwMCUnIHkyPScwJSc+PHN0b3Agb2Zmc2V0PScwJScgc3RvcC1jb2xvcj0nI0M2OTMyMCcvPjxzdG9wIG9mZnNldD0nNTAlJyBzdG9wLWNvbG9yPScjRkZGN0RCJy8+PHN0b3Agb2Zmc2V0PScxMDAlJyBzdG9wLWNvbG9yPScjQTQ3QjE2Jy8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PGNpcmNsZSBjeD0nMzAnIGN5PSczMCcgcj0nMjgnIGZpbGw9J25vbmUnIHN0cm9rZT0ndXJsKCNnb2xkR3JhZCknIHN0cm9rZS13aWR0aD0nMS44Jy8+PGNpcmNsZSBjeD0nMzAnIGN5PSczMCcgcj0nMjMnIGZpbGw9J25vbmUnIHN0cm9rZT0ndXJsKCNnb2xkR3JhZCknIHN0cm9rZS13aWR0aD0nMC43JyBzdHJva2UtZGFzaGFycmF5PScyLDInLz48cG9seWdvbiBwb2ludHM9JzMwLDEgMzIsNCAzMCw3IDI4LDQnIGZpbGw9J3VybCgjZ29sZEdyYWQpJy8+PHBvbHlnb24gcG9pbnRzPSczMCw1OSAzMiw1NiAzMCw1MyAyOCw1NicgZmlsbD0ndXJsKCNnb2xkR3JhZCknLz48cG9seWdvbiBwb2ludHM9JzEsMzAgNCwyOCA3LDMwIDQsMzInIGZpbGw9J3VybCgjZ29sZEdyYWQpJy8+PHBvbHlnb24gcG9pbnRzPSc1OSwzMCA1NiwyOCA1MywzMCA1NiwzMicgZmlsbD0ndXJsKCNnb2xkR3JhZCknLz48cmVjdCB4PScxMicgeT0nMTInIHdpZHRoPSczNicgaGVpZ2h0PSczNicgcng9JzInIGZpbGw9J25vbmUnIHN0cm9rZT0ndXJsKCNnb2xkR3JhZCknIHN0cm9rZS13aWR0aD0nMC42JyB0cmFuc2Zvcm09J3JvdGF0ZSg0NSAzMCAzMCknIG9wYWNpdHk9JzAuNicvPjx0ZXh0IHg9JzMwJyB5PSczMCcgdGV4dC1hbmNob3I9J21pZGRsZScgZG9taW5hbnQtYmFzZWxpbmU9J2NlbnRyYWwnIGZvbnQtZmFtaWx5PSdDaW56ZWwsIHNlcmlmJyBmb250LXNpemU9JzIxJyBmb250LXdlaWdodD0nNjAwJyBmaWxsPSd1cmwoI2dvbGRUZXh0KScgc3R5bGU9J2xldHRlci1zcGFjaW5nOiAwLjA1ZW07Jz5NRjwvdGV4dD48L3N2Zz4=">
+  <meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>My Account — Mahajyoti Fashion</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  :root{--gold:#B8935A;--gold-lt:#D4AF7A;--dark:#111009;--charcoal:#1C1A18;--ivory:#FAF6F0;--mid:#6B6460;--border:rgba(184,147,90,.15)}
+  
+  body {
+    background: var(--ivory);
+    font-family: 'Jost', sans-serif;
+    color: var(--charcoal);
+    min-height: 100vh;
+  }
+
+  /* Header Minimal */
+  .header {
+    background: rgba(250, 246, 240, 0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    padding: 16px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .logo-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: var(--charcoal);
+  }
+
+  .logo-text {
+    font-family: 'Cinzel', serif;
+    font-size: 1.25rem;
+    letter-spacing: 0.15em;
+  }
+
+  .logo-text span { color: var(--gold); }
+
+  .back-btn {
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--mid);
+    border: 1px solid rgba(0,0,0,0.1);
+    padding: 8px 16px;
+    border-radius: 4px;
+    transition: all 0.3s;
+  }
+  .back-btn:hover {
+    color: var(--gold);
+    border-color: var(--gold);
+    background: rgba(184, 147, 90, 0.05);
+  }
+
+  /* Main Container */
+  .container {
+    max-width: 1000px;
+    margin: 40px auto;
+    padding: 0 24px;
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 32px;
+  }
+
+  @media (max-width: 768px) {
+    .container { grid-template-columns: 1fr; }
+    .logo-text { font-size: 1.15rem; white-space: nowrap; }
+  }
+
+  .card {
+    background: white;
+    border: 1px solid var(--border);
+    padding: 32px;
+    border-radius: 4px;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.02);
+  }
+
+  /* Profile Profile */
+  .profile-title {
+    font-family: 'Cinzel', serif;
+    font-size: 1rem;
+    letter-spacing: 0.1em;
+    margin-bottom: 24px;
+    color: var(--gold);
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 12px;
+  }
+
+  .profile-item {
+    margin-bottom: 16px;
+  }
+
+  .profile-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--mid);
+    margin-bottom: 4px;
+  }
+
+  .profile-val {
+    font-size: 0.95rem;
+    font-weight: 500;
+  }
+
+  .logout-btn {
+    width: 100%;
+    background: var(--charcoal);
+    color: white;
+    border: none;
+    padding: 12px;
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    cursor: pointer;
+    margin-top: 24px;
+    transition: background 0.3s;
+  }
+  .logout-btn:hover { background: var(--gold); color: var(--dark); }
+
+  /* Orders History */
+  .orders-section h2 {
+    font-family: 'Cinzel', serif;
+    font-size: 1.4rem;
+    letter-spacing: 0.05em;
+    margin-bottom: 24px;
+  }
+
+  .order-card {
+    background: white;
+    border: 1px solid var(--border);
+    margin-bottom: 18px;
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .order-header {
+    background: #FAFAFA;
+    padding: 16px 24px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .order-meta {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+
+  .meta-title {
+    font-size: 0.62rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--mid);
+    margin-bottom: 2px;
+  }
+
+  .meta-val {
+    font-size: 0.85rem;
+    font-weight: 500;
+  }
+
+  .status-badge {
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    background: rgba(184, 147, 90, 0.1);
+    color: var(--gold);
+    padding: 4px 10px;
+    border-radius: 20px;
+    border: 1px solid rgba(184, 147, 90, 0.2);
+  }
+
+  .order-items {
+    padding: 16px 24px;
+  }
+
+  .item-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    font-size: 0.88rem;
+    border-bottom: 1px dashed rgba(0,0,0,0.05);
+  }
+  .item-row:last-child { border-bottom: none; }
+
+  .item-qty { color: var(--mid); margin-left:8px; }
+
+  .order-address {
+    padding: 12px 24px;
+    background: rgba(0,0,0,0.01);
+    border-top: 1px solid rgba(0,0,0,0.03);
+    font-size: 0.8rem;
+    color: var(--mid);
+  }
+
+  .empty-state {
+    text-align: center;
+    padding: 60px 40px;
+    color: var(--mid);
+  }
+  .empty-state h3 { font-family: 'Cinzel', serif; color: var(--gold); margin-bottom: 10px;}
+
+  /* Profile Edit Additions */
+  .edit-sub-btn {
+    background: none; border: 1px solid rgba(184, 147, 90, 0.4); color: var(--gold);
+    padding: 3px 8px; font-size: 0.65rem; border-radius: 3px; cursor: pointer; text-transform:uppercase; letter-spacing:0.05em;
+  }
+  .edit-sub-btn:hover { background: var(--gold); color: white; }
+
+  .edit-input {
+    width: 100%; padding: 8px 12px; border: 1px solid var(--border); border-radius: 4px; font-family: 'Jost', sans-serif; font-size: 0.9rem; margin-bottom: 8px; outline:none;
+  }
+  .edit-input:focus { border-color: var(--gold); }
+
+  .action-btn {
+    background: var(--gold); color: white; border: none; padding: 6px 12px; font-size: 0.75rem; border-radius: 4px; cursor: pointer; letter-spacing:0.05em; text-transform:uppercase;
+  }
+  .cancel-btn {
+    background: #EAEAEA; color: var(--charcoal); border: none; padding: 6px 12px; font-size: 0.75rem; border-radius: 4px; cursor: pointer; margin-left:8px;
+  }
+  .verify-btn { background: #1C1A18; width: 100%; margin-top:5px; color:white; }
+</style>
+</head>
+<body>
+
+  <header class="header">
+    <a href="/" class="logo-wrap">
+      <svg class="logo-svg" width="34" height="34" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F3D57F" />
+      <stop offset="25%" stop-color="#C69320" />
+      <stop offset="50%" stop-color="#FFF7DB" />
+      <stop offset="75%" stop-color="#A47B16" />
+      <stop offset="100%" stop-color="#6F4E02" />
+    </linearGradient>
+    <linearGradient id="goldText" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#C69320" />
+      <stop offset="50%" stop-color="#FFF7DB" />
+      <stop offset="100%" stop-color="#A47B16" />
+    </linearGradient>
+  </defs>
+  <circle cx="30" cy="30" r="28" fill="none" stroke="url(#goldGrad)" stroke-width="1.8" />
+  <circle cx="30" cy="30" r="23" fill="none" stroke="url(#goldGrad)" stroke-width="0.7" stroke-dasharray="2,2" opacity="0.8" />
+  <polygon points="30,1 32,4 30,7 28,4" fill="url(#goldGrad)" />
+  <polygon points="30,59 32,56 30,53 28,56" fill="url(#goldGrad)" />
+  <polygon points="1,30 4,28 7,30 4,32" fill="url(#goldGrad)" />
+  <polygon points="59,30 56,28 53,30 56,32" fill="url(#goldGrad)" />
+  <rect x="12" y="12" width="36" height="36" rx="2" fill="none" stroke="url(#goldGrad)" stroke-width="0.6" transform="rotate(45 30 30)" opacity="0.6"/>
+  <text x="30" y="30" text-anchor="middle" dominant-baseline="central" font-family="Cinzel, serif" font-size="21" font-weight="600" fill="url(#goldText)" style="letter-spacing: 0.05em;">MF</text>
+</svg>
+      <span class="logo-text">MAHAJYOTI <span>FASHION</span></span>
+    </a>
+    <a href="/" class="back-btn">Back to Shop</a>
+  </header>
+
+  <div class="container">
+    <div class="sidebar">
+      <div class="card" style="margin-bottom: 24px;">
+      <h3 class="profile-title">Profile Account</h3>
+      
+      <!-- Name -->
+      <div class="profile-item" id="item-name">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+           <div>
+             <div class="profile-label">Name</div>
+             <div class="profile-val" id="val-name">{{ user.name }}</div>
+           </div>
+           <button class="edit-sub-btn" onclick="toggleEdit('name')">Edit</button>
+        </div>
+        <div class="edit-controls" id="controls-name" style="display:none; margin-top:10px;">
+           <input type="text" id="input-name" value="{{ user.name }}" class="edit-input" />
+           <button class="action-btn" onclick="requestOTP('name')">Update</button>
+           <button class="cancel-btn" onclick="toggleEdit('name')">Cancel</button>
+        </div>
+        <div class="otp-box" id="otp-name" style="display:none; margin-top:8px;">
+           <input type="text" id="otp-input-name" placeholder="Enter 6-digit OTP (Verify via Server Logs)" class="edit-input" maxlength="6" />
+           <button class="action-btn verify-btn" onclick="verifyOTP('name')">Verify & Save</button>
+        </div>
+      </div>
+
+      <!-- Email -->
+      <div class="profile-item" id="item-email" style="margin-top:10px;">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+           <div>
+             <div class="profile-label">Email Address</div>
+             <div class="profile-val" id="val-email">{{ user.email }}</div>
+           </div>
+           <button class="edit-sub-btn" onclick="toggleEdit('email')">Edit</button>
+        </div>
+        <div class="edit-controls" id="controls-email" style="display:none; margin-top:10px;">
+           <input type="email" id="input-email" value="{{ user.email }}" class="edit-input" />
+           <button class="action-btn" onclick="requestOTP('email')">Update</button>
+           <button class="cancel-btn" onclick="toggleEdit('email')">Cancel</button>
+        </div>
+        <div class="otp-box" id="otp-email" style="display:none; margin-top:8px;">
+           <input type="text" id="otp-input-email" placeholder="Enter OTP (See Logs)" class="edit-input" maxlength="6" />
+           <button class="action-btn verify-btn" onclick="verifyOTP('email')">Verify & Save</button>
+        </div>
+      </div>
+
+      <!-- Phone -->
+      <div class="profile-item" id="item-phone" style="margin-top:10px;">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+           <div>
+             <div class="profile-label">Phone</div>
+             <div class="profile-val" id="val-phone">{{ user.phone or '-' }}</div>
+           </div>
+           <button class="edit-sub-btn" onclick="toggleEdit('phone')">Edit</button>
+        </div>
+        <div class="edit-controls" id="controls-phone" style="display:none; margin-top:10px;">
+           <input type="tel" id="input-phone" value="{{ user.phone or '' }}" class="edit-input" placeholder="10-digit number" />
+           <button class="action-btn" onclick="requestOTP('phone')">Update</button>
+           <button class="cancel-btn" onclick="toggleEdit('phone')">Cancel</button>
+        </div>
+        <div class="otp-box" id="otp-phone" style="display:none; margin-top:8px;">
+           <input type="text" id="otp-input-phone" placeholder="Enter OTP (See Logs)" class="edit-input" maxlength="6" />
+           <button class="action-btn verify-btn" onclick="verifyOTP('phone')">Verify & Save</button>
+        </div>
+      </div>
+      
+      <button class="logout-btn" onclick="doLogout()">Logout</button>
+    </div>
+
+    <!-- ADDRESSES CARD -->
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h3 class="profile-title" style="margin-bottom:0; border-bottom:none;">Saved Addresses</h3>
+        <button class="edit-sub-btn" onclick="showAddressForm()">+ Add</button>
+      </div>
+      <hr style="border:0; border-bottom:1px solid var(--border); margin:12px 0;">
+
+      <div id="addresses-list">
+        <!-- Addresses loaded here -->
+        <p style="font-size:0.8rem; color:var(--mid);">Loading addresses...</p>
+      </div>
+
+      <div id="address-form" style="display:none; margin-top:20px;">
+        <input type="hidden" id="addr-id">
+        <label class="profile-label">Title (Home, Work, etc.)</label>
+        <input type="text" id="addr-title" class="edit-input" placeholder="e.g. Home">
+        
+        <label class="profile-label">Contact Name</label>
+        <input type="text" id="addr-name" class="edit-input" placeholder="Name">
+        
+        <label class="profile-label">Phone</label>
+        <input type="text" id="addr-phone" class="edit-input" placeholder="Phone">
+        
+        <label class="profile-label">Address Line 1 *</label>
+        <input type="text" id="addr-line1" class="edit-input" placeholder="Street layout">
+        
+        <label class="profile-label">Address Line 2</label>
+        <input type="text" id="addr-line2" class="edit-input" placeholder="Locality, Landmark">
+        
+        <div style="display:flex; gap:10px;">
+          <div style="flex:1;">
+            <label class="profile-label">City *</label>
+            <input type="text" id="addr-city" class="edit-input" placeholder="City">
+          </div>
+          <div style="flex:1;">
+            <label class="profile-label">Pincode *</label>
+            <input type="text" id="addr-pincode" class="edit-input" placeholder="Pincode">
+          </div>
+        </div>
+        
+        <label class="profile-label">State *</label>
+        <input type="text" id="addr-state" class="edit-input" placeholder="State">
+        
+        <label style="font-size:0.8rem; display:flex; align-items:center; gap:8px; margin:10px 0;">
+          <input type="checkbox" id="addr-default"> Set as Default Address
+        </label>
+
+        <div style="display:flex; gap:10px; margin-top:10px;">
+          <button class="action-btn" style="flex:1;" onclick="saveAddress()">Save</button>
+          <button class="cancel-btn" style="flex:1;" onclick="hideAddressForm()">Cancel</button>
+        </div>
+      </div>
+      
+    </div>
+    </div> <!-- end sidebar -->
+
+    <div class="orders-section">
+      <h2>Order History</h2>
+      
+      {% if orders %}
+         {% for o in orders %}
+         <div class="order-card">
+            <div class="order-header">
+               <div class="order-meta">
+                  <div>
+                     <div class="meta-title">Order No</div>
+                     <div class="meta-val">{{ o.order_number }}</div>
+                  </div>
+                  <div>
+                     <div class="meta-title">Date</div>
+                     <div class="meta-val">{{ o.created_at.strftime('%d %b %Y') }}</div>
+                  </div>
+                  <div>
+                     <div class="meta-title">Total</div>
+                     <div class="meta-val">₹{{ "{:,.2f}".format(o.total) }}</div>
+                  </div>
+               </div>
+               <span class="status-badge">{{ o.status }}</span>
+            </div>
+            
+            <div class="order-items">
+               {% for item in o.items %}
+               <div class="item-row">
+                  <span>
+                    {% if item.product %}
+                       {{ item.product.name }}
+                    {% else %}
+                       Product #{{ item.product_id }}
+                    {% endif %}
+                    <span class="item-qty">× {{ item.quantity }}</span>
+                  </span>
+                  <span>₹{{ "{:,.2f}".format(item.price * item.quantity) }}</span>
+               </div>
+               {% endfor %}
+            </div>
+            
+            <div class="order-address">
+               <strong>Shipping Address:</strong> {{ o.address }}
+            </div>
+         </div>
+         {% endfor %}
+      {% else %}
+         <div class="empty-state">
+            <h3>No Orders Yet</h3>
+            <p>You haven't placed any order history recorded inside dashboard listings.</p>
+          </div>
+      {% endif %}
+    </div>
+  </div>
+
+  <script>
+  async function doLogout() {
+    await fetch('/api/auth/logout', { method: 'POST', credentials: 'include' });
+    localStorage.removeItem('mj_cart');
+    window.location.href = '/';
+  }
+
+  function toggleEdit(field) {
+    const ctrl = document.getElementById(`controls-${field}`);
+    const otp = document.getElementById(`otp-${field}`);
+    ctrl.style.display = ctrl.style.display === 'none' ? 'block' : 'none';
+    if(ctrl.style.display === 'none') otp.style.display = 'none';
+  }
+
+  async function requestOTP(field) {
+    const newVal = document.getElementById(`input-${field}`).value.trim();
+    if (!newVal) { alert('Value cannot be empty.'); return; }
+
+    try {
+      const res = await fetch('/api/account/request-otp', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ field: field, new_value: newVal })
+      });
+      const data = await res.json();
+      alert(data.message);
+      if (data.success) {
+        document.getElementById(`controls-${field}`).style.display = 'none';
+        document.getElementById(`otp-${field}`).style.display = 'block';
+      }
+    } catch (e) { alert('Error requesting OTP.'); }
+  }
+
+  async function verifyOTP(field) {
+    const code = document.getElementById(`otp-input-${field}`).value.trim();
+    if (!code) { alert('Please enter code.'); return; }
+
+    try {
+      const res = await fetch('/api/account/verify-otp', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ field: field, code: code })
+      });
+      const data = await res.json();
+      alert(data.message);
+      if (data.success) window.location.reload();
+    } catch (e) { alert('Error verifying OTP.'); }
+  }
+
+  // ADDRESSES LOGIC
+  let currentAddresses = [];
+
+  async function loadAddresses() {
+    try {
+      const res = await fetch('/api/account/addresses');
+      const data = await res.json();
+      if(data.success) {
+        currentAddresses = data.addresses;
+        renderAddresses();
+      }
+    } catch(e) { console.error('Error loading addresses', e); }
+  }
+
+  function renderAddresses() {
+    const list = document.getElementById('addresses-list');
+    if(!currentAddresses.length) {
+      list.innerHTML = `<p style="font-size:0.8rem; color:var(--mid);">No saved addresses yet.</p>`;
+      return;
+    }
+    list.innerHTML = currentAddresses.map(a => `
+      <div style="border:1px solid var(--border); padding:12px; margin-bottom:12px; border-radius:4px; position:relative;">
+        <div style="font-size:0.85rem; font-weight:600; color:var(--charcoal); display:flex; justify-content:space-between; margin-bottom:4px;">
+          <span>${a.title} ${a.is_default ? '<span style="background:var(--gold); color:white; font-size:0.55rem; padding:2px 6px; border-radius:10px; margin-left:6px; vertical-align:middle;">DEFAULT</span>' : ''}</span>
+          <div>
+             <button class="edit-sub-btn" style="border:none; padding:0; margin-right:8px;" onclick="editAddress(${a.id})">Edit</button>
+             <button class="edit-sub-btn" style="border:none; color:#d9534f; padding:0;" onclick="deleteAddress(${a.id})">Delete</button>
+          </div>
+        </div>
+        <div style="font-size:0.8rem; color:var(--mid); margin-bottom:4px;">
+          <strong>${a.name}</strong><br>
+          ${a.line1}${a.line2 ? ', ' + a.line2 : ''}<br>
+          ${a.city}, ${a.state} - ${a.pincode}<br>
+          Phone: ${a.phone}
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function showAddressForm() {
+    document.getElementById('address-form').style.display = 'block';
+    document.getElementById('addresses-list').style.display = 'none';
+  }
+
+  function hideAddressForm() {
+    document.getElementById('address-form').style.display = 'none';
+    document.getElementById('addresses-list').style.display = 'block';
+    clearAddressForm();
+  }
+
+  function clearAddressForm() {
+    document.getElementById('addr-id').value = '';
+    document.getElementById('addr-title').value = '';
+    document.getElementById('addr-name').value = '';
+    document.getElementById('addr-phone').value = '';
+    document.getElementById('addr-line1').value = '';
+    document.getElementById('addr-line2').value = '';
+    document.getElementById('addr-city').value = '';
+    document.getElementById('addr-state').value = '';
+    document.getElementById('addr-pincode').value = '';
+    document.getElementById('addr-default').checked = false;
+  }
+
+  function editAddress(id) {
+    const a = currentAddresses.find(x => x.id === id);
+    if(!a) return;
+    document.getElementById('addr-id').value = a.id;
+    document.getElementById('addr-title').value = a.title;
+    document.getElementById('addr-name').value = a.name;
+    document.getElementById('addr-phone').value = a.phone;
+    document.getElementById('addr-line1').value = a.line1;
+    document.getElementById('addr-line2').value = a.line2 || '';
+    document.getElementById('addr-city').value = a.city;
+    document.getElementById('addr-state').value = a.state;
+    document.getElementById('addr-pincode').value = a.pincode;
+    document.getElementById('addr-default').checked = a.is_default;
+    showAddressForm();
+  }
+
+  async function saveAddress() {
+    const id = document.getElementById('addr-id').value;
+    const isEdit = !!id;
+    const url = isEdit ? '/api/account/addresses/' + id : '/api/account/addresses';
+    const method = isEdit ? 'PUT' : 'POST';
+
+    const payload = {
+      title: document.getElementById('addr-title').value,
+      name: document.getElementById('addr-name').value,
+      phone: document.getElementById('addr-phone').value,
+      line1: document.getElementById('addr-line1').value,
+      line2: document.getElementById('addr-line2').value,
+      city: document.getElementById('addr-city').value,
+      state: document.getElementById('addr-state').value,
+      pincode: document.getElementById('addr-pincode').value,
+      is_default: document.getElementById('addr-default').checked
+    };
+
+    try {
+      const res = await fetch(url, {
+        method: method,
+        headers:{'Content-Type':'application/json'},
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json();
+      if(data.success) {
+        hideAddressForm();
+        loadAddresses();
+      } else {
+        alert(data.message);
+      }
+    } catch(e) { alert('Error saving address'); }
+  }
+
+  async function deleteAddress(id) {
+    if(!confirm("Delete this address?")) return;
+    try {
+      const res = await fetch('/api/account/addresses/' + id, {method:'DELETE'});
+      const data = await res.json();
+      if(data.success) loadAddresses();
+    } catch(e) { alert('Error deleting address'); }
+  }
+
+  // init
+  document.addEventListener('DOMContentLoaded', loadAddresses);
+
+  </script>
+
+</body>
+</html>

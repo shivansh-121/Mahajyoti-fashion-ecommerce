@@ -1,0 +1,57 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# C extensions
+*.so
+
+# Distribution / packaging
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Environments
+.env
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# Local SQLite Database
+instance/
+*.sqlite3
+
+# IDEs
+.vscode/
+.idea/
+
+# Logs
+server_log.txt
+server_err.txt
+*.log
+
+# Scratchpads
+test_out.txt
+test_out2.txt
+schema_output.md
+
+# Web media/assets temporarily stored outside repo
+images/

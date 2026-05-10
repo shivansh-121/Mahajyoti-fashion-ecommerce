@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Admin Login — Mahajyoti Fashion</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--gold:#B8935A;--gold-lt:#D4AF7A;--dark:#111009;--charcoal:#1C1A18;--ivory:#FAF6F0;--mid:#6B6460;--border:rgba(184,147,90,.25)}
+body{background:var(--dark);font-family:'Jost',sans-serif;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background-image:url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M40 0L80 40L40 80L0 40Z' fill='none' stroke='%23B8935A' stroke-opacity='0.05' stroke-width='1'/%3E%3C/svg%3E")}
+.card{background:var(--charcoal);border:1px solid var(--border);padding:48px 44px;width:100%;max-width:420px}
+.logo{text-align:center;margin-bottom:32px}
+.logo-icon{margin:0 auto 14px}
+.logo-name{font-family:'Cinzel',serif;font-size:1.3rem;color:var(--gold);letter-spacing:.22em}
+.logo-sub{font-size:.65rem;letter-spacing:.28em;text-transform:uppercase;color:rgba(212,175,122,.45);margin-top:5px}
+.divider{display:flex;align-items:center;gap:12px;margin-bottom:28px}
+.divider::before,.divider::after{content:'';flex:1;height:1px;background:var(--border)}
+.divider span{font-size:.55rem;letter-spacing:.25em;text-transform:uppercase;color:var(--mid)}
+.form-group{margin-bottom:18px}
+.form-label{display:block;font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:7px}
+.form-input{width:100%;background:rgba(0,0,0,.3);border:1px solid var(--border);color:var(--ivory);font-family:'Jost',sans-serif;font-size:.88rem;padding:12px 16px;outline:none;transition:border-color .3s}
+.form-input:focus{border-color:var(--gold)}
+.form-input::placeholder{color:var(--mid)}
+.btn{width:100%;background:var(--gold);color:var(--dark);border:none;padding:14px;font-family:'Jost',sans-serif;font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;cursor:pointer;transition:background .3s;margin-top:8px;font-weight:500}
+.btn:hover{background:var(--gold-lt)}
+.btn:disabled{opacity:.6;cursor:not-allowed}
+.error{background:rgba(192,57,43,.15);border:1px solid rgba(192,57,43,.3);color:#ec7063;font-size:.78rem;padding:11px 14px;margin-bottom:16px;display:none}
+.error.show{display:block}
+.hint{text-align:center;margin-top:20px;font-size:.72rem;color:var(--mid)}
+.hint a{color:var(--gold);text-decoration:none}
+.spinner{display:inline-block;width:14px;height:14px;border:2px solid rgba(28,26,24,.3);border-top-color:var(--dark);border-radius:50%;animation:spin .7s linear infinite;vertical-align:middle;margin-right:6px}
+@keyframes spin{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="logo">
+    <svg class="logo-icon" width="52" height="52" viewBox="0 0 54 54" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="27" cy="27" r="25" fill="none" stroke="#B8935A" stroke-width="1.5"/>
+      <circle cx="27" cy="27" r="19" fill="none" stroke="#B8935A" stroke-width="0.5" stroke-dasharray="3,2"/>
+      <text x="27" y="22" text-anchor="middle" font-family="Cinzel,serif" font-size="9" fill="#B8935A">Mf</text>
+      <path d="M13 28 Q27 36 41 28" fill="none" stroke="#B8935A" stroke-width="1.2"/>
+      <path d="M15 33 Q27 40 39 33" fill="none" stroke="#D4AF7A" stroke-width="0.6" opacity="0.5"/>
+    </svg>
+    <div class="logo-name">MAHAJYOTI FASHION</div>
+    <div class="logo-sub">Admin Panel</div>
+  </div>
+
+  <div class="divider"><span>Sign in to continue</span></div>
+
+  <div class="error" id="errorMsg"></div>
+
+  <div class="form-group">
+    <label class="form-label">Email Address</label>
+    <input class="form-input" type="email" id="email" placeholder="mahajyoti17@gmail.com" value="mahajyoti17@gmail.com">
+  </div>
+  <div class="form-group">
+    <label class="form-label">Password</label>
+    <input class="form-input" type="password" id="password" placeholder="Enter your password" onkeydown="if(event.key==='Enter')doLogin()">
+  </div>
+
+  <button class="btn" id="loginBtn" onclick="doLogin()">Sign In to Dashboard</button>
+
+  <p class="hint">Back to <a href="/">store homepage →</a></p>
+</div>
+
+<script>
+async function doLogin() {
+  const email    = document.getElementById('email').value.trim();
+  const password = document.getElementById('password').value;
+  const btn      = document.getElementById('loginBtn');
+  const errEl    = document.getElementById('errorMsg');
+
+  if (!email || !password) {
+    showError('Please enter your email and password.');
+    return;
+  }
+
+  btn.disabled  = true;
+  btn.innerHTML = '<span class="spinner"></span> Signing in…';
+  errEl.classList.remove('show');
+
+  try {
+    const res  = await fetch('/api/auth/login', {
+      method:      'POST',
+      credentials: 'include',
+      headers:     { 'Content-Type': 'application/json' },
+      body:        JSON.stringify({ email, password }),
+    });
+    const data = await res.json();
+
+    if (data.success) {
+      if (data.user.role !== 'admin') {
+        showError('You do not have admin access.');
+        resetBtn();
+        return;
+      }
+      btn.innerHTML = '✓ Redirecting…';
+      window.location.href = '/admin-dashboard';
+    } else {
+      showError(data.message || 'Invalid email or password.');
+      resetBtn();
+    }
+  } catch(e) {
+    showError('Could not connect to server. Make sure App.py is running.');
+    resetBtn();
+  }
+}
+
+function showError(msg) {
+  const el = document.getElementById('errorMsg');
+  el.textContent = msg;
+  el.classList.add('show');
+}
+function resetBtn() {
+  const btn = document.getElementById('loginBtn');
+  btn.disabled  = false;
+  btn.innerHTML = 'Sign In to Dashboard';
+}
+
+// Auto-focus password field
+document.getElementById('password').focus();
+</script>
+</body>
+</html>
